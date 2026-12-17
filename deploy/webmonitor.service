@@ -1,0 +1,16 @@
+[Unit]
+Description=Web Monitor Telegram Bot (Bun + TypeScript)
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/webmonitor
+ExecStart=/home/ubuntu/.bun/bin/bun run src/index.ts
+Restart=always
+RestartSec=5
+Environment=NODE_ENV=production
+EnvironmentFile=/opt/webmonitor/.env
+
+[Install]
+WantedBy=multi-user.target
